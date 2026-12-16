@@ -2,9 +2,12 @@
  * Resolves the backend base URL dynamically so the app works seamlessly on
  * localhost as well as across LAN IPs during exhibition demos.
  */
+const configuredApiUrl = String(import.meta.env?.VITE_API_URL || '')
+  .trim()
+  .replace(/\/+$/, '');
+
 export const API_BASE =
-  import.meta.env?.VITE_API_URL ||
-  `${window.location.protocol}//${window.location.hostname}:5000`;
+  configuredApiUrl || `${window.location.protocol}//${window.location.hostname}:5000`;
 
 export const GOOGLE_CLIENT_ID_ENV = import.meta.env?.VITE_GOOGLE_CLIENT_ID || '';
 

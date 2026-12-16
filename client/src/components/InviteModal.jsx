@@ -33,7 +33,8 @@ function InviteModal({ open, roomId, roomName, onClose }) {
 
   if (!open || !roomId) return null;
 
-  const inviteUrl = `${window.location.origin}/room/${roomId}`;
+  const basePath = (import.meta.env.BASE_URL || '/').replace(/\/$/, '');
+  const inviteUrl = `${window.location.origin}${basePath}/room/${roomId}`;
 
   const handleCopy = async (type, value) => {
     setCopyError('');

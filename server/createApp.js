@@ -13,11 +13,16 @@ const { registerSocketHandlers } = require('./socket/registerSocketHandlers');
  * Builds the Express app, HTTP server, Socket.IO server, and shared DataStore.
  */
 function createApp(options = {}) {
+  const envOrigins = String(process.env.CLIENT_ORIGIN || '')
+    .split(',')
+    .map((o) => o.trim().replace(/\/+$/, ''))
+    .filter(Boolean);
+
   const allowedOrigins = options.allowedOrigins || [
     'http://localhost:5173',
     'http://localhost:3000',
-    process.env.CLIENT_ORIGIN,
-  ].filter(Boolean);
+    ...envOrigins,
+  ];
 
   const corsOptions = {
     origin: (origin, cb) => {
@@ -43,6 +48,10 @@ function createApp(options = {}) {
   const io = new Server(server, { cors: corsOptions });
   const hostGraceMs = typeof options.hostGraceMs === 'number' ? options.hostGraceMs : 30000;
   const lifecycle = registerSocketHandlers(io, store, { hostGraceMs });
+
+  app.get('/', (_req, res) => {
+    res.json({ service: 'MusicTogether API', status: 'ok', health: '/api/health' });
+  });
 
   app.use(
     '/api',

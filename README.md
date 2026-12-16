@@ -27,3 +27,9 @@ npm run dev
 ```
 
 Open `http://localhost:5173`.
+
+## Deployment (Option 2: GitHub Pages + Render)
+
+1. **Deploy Backend on Render:** Create a Blueprint or Web Service using `render.yaml` (`Root Directory: server`, `Start Command: npm start`, `Health Check: /api/health`), and set `MONGO_URI`, `YOUTUBE_API_KEY`, and `CLIENT_ORIGIN=https://shivmore8215.github.io`.
+2. **Configure GitHub Repository:** In GitHub -> `Settings` -> `Secrets and variables` -> `Actions` -> `Variables`, add `VITE_API_URL=https://<your-render-service>.onrender.com`, and in `Settings` -> `Pages` set Source to **GitHub Actions**.
+3. **Trigger Pages Build:** Run the **Deploy Client to GitHub Pages** action workflow (or push a change to `main`). Your frontend will be live at `https://shivmore8215.github.io/MusicTogether/`.
