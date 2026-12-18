@@ -1,13 +1,22 @@
 /**
- * Resolves the backend base URL dynamically so the app works seamlessly on
- * localhost as well as across LAN IPs during exhibition demos.
+ * Resolves the backend base URL dynamically:
+ * - Static cross-origin deploys set VITE_API_URL (e.g., GitHub Pages -> Render).
+ * - Local dev, preview, and single-port tunnels (VS Code Dev Tunnels on :5173) route same-origin.
  */
 const configuredApiUrl = String(import.meta.env?.VITE_API_URL || '')
   .trim()
   .replace(/\/+$/, '');
 
+const useSameOriginProxy =
+  import.meta.env?.DEV ||
+  (typeof window !== 'undefined' &&
+    (window.location.port === '5173' || window.location.protocol === 'https:'));
+
 export const API_BASE =
-  configuredApiUrl || `${window.location.protocol}//${window.location.hostname}:5000`;
+  configuredApiUrl ||
+  (useSameOriginProxy
+    ? window.location.origin
+    : `${window.location.protocol}//${window.location.hostname}:5000`);
 
 export const GOOGLE_CLIENT_ID_ENV = import.meta.env?.VITE_GOOGLE_CLIENT_ID || '';
 
